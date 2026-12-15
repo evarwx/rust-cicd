@@ -1,0 +1,33 @@
+name: Rust CI/CD Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        run: rustup toolchain install stable --component rustfmt --component clippy
+
+      - name: Check formatting
+        run: cargo +stable fmt --check
+
+      - name: Check code quality
+        run: cargo +stable clippy -- -D warnings
+
+      - name: Run tests
+        run: cargo +stable test --locked
+
+      - name: Build application
+        run: cargo +stable build --release --locked
