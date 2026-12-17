@@ -7,7 +7,8 @@ fn subtract(a: i32, b: i32) -> i32 {
 }
 
 fn main() {
-    println!("Rust CI/CD Application");
+    println!("CI/CD Version 2.0");
+    println!("Automatically deployed to Ubuntu WSL");
     println!("Addition: {}", add(10, 20));
     println!("Subtraction: {}", subtract(20, 10));
 }
