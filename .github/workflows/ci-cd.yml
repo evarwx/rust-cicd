@@ -59,3 +59,14 @@ jobs:
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/rust-cicd:latest
             ${{ secrets.DOCKERHUB_USERNAME }}/rust-cicd:${{ github.sha }}
+  deploy:
+    needs: docker
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux, x64, local-deploy]
+
+    steps:
+      - name: Pull Docker image
+        run: docker pull ${{ secrets.DOCKER_USERNAME }}/rust-cicd:${{ github.sha }}
+
+      - name: Run Rust application
+        run: docker run --rm ${{ secrets.DOCKER_USERNAME }}/rust-cicd:${{ github.sha }}
