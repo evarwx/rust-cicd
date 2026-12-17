@@ -67,7 +67,7 @@ jobs:
 
     steps:
       - name: Pull Docker image
-        run: docker pull YOUR_USERNAME/rust-cicd:${{ github.sha }}
+        run: docker pull ritikwalthare/rust-cicd:${{ github.sha }}
 
       - name: Run Rust application
-        run: docker run --rm YOUR_USERNAME/rust-cicd:${{ github.sha }}
+        run: docker run --rm ritikwalthare/rust-cicd:${{ github.sha }}
